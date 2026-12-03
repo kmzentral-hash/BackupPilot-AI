@@ -1,49 +1,8 @@
-# BackupPilot-AI
+# BackupPilot AI
+Experimentelles Open-Source-Portfolio-Projekt von STUDIO M360°. Lokale verschlüsselte Datensicherung mit Restic. [Anleitung und Funktionen](backuppilot-app/README.md) · [Lizenz](backuppilot-app/LICENSE) · [Sicherheit](backuppilot-app/SECURITY.md) · [Rechtliche Hinweise](backuppilot-app/DISCLAIMER.md) · [Datenschutz](backuppilot-app/PRIVACY.md).
 
-Intelligente lokale Datensicherung und Wiederherstellung.
+Windows: `start.bat` startet die lokale Anwendung nach Komponentenprüfung. Python 3.10+ und Restic erforderlich. Vor produktivem Einsatz `start.bat --self-test` und eigene Restore-Tests durchführen. Keine zugesicherte Eignung oder Supportleistung; zwingendes Recht bleibt unberührt. Original-Logo und Markenkennzeichen ausgenommen. Vorabversion.
 
-## STUDIO M360
+Release Candidate 0.2.2: Vor Veröffentlichung `start.bat --release-check` ausführen. Gitleaks erforderlich. Keine automatische Freigabe oder Veröffentlichung; bestehende Root-Dokumente werden vom Installer nicht überschrieben.
 
-Lokale Intelligenz. Individuelle Loesungen. Messbarer Mehrwert.
-
-## Entwicklungsstatus
-
-In Planung und Entwicklung.
-
-## Projektziele
-
-- Open Source
-- Local First und Offline First
-- Lokale KI mit Ollama
-- Native Windows-Unterstuetzung
-- Keine verpflichtende Docker-Installation
-- Intelligenter One-Click-Installer (start.bat)
-- Datenschutz und Security by Design
-- Moderne responsive Benutzeroberflaeche
-- Keine verpflichtenden Abonnements
-- Ressourcenschonende Architektur
-
-## Installation
-
-Eine Installationsanleitung folgt mit dem ersten getesteten Release.
-
-## Dokumentation
-
-Geplant sind:
-
-- Architektur und Systemanforderungen
-- Schritt-fuer-Schritt-Anleitung
-- FAQ und Support
-- Sicherheitsrichtlinien
-- Automatisierte Tests
-- Performance-Benchmarks
-
-## Lizenz
-
-Apache License 2.0
-
-## Entwickler und Portfolio
-
-STUDIO M360
-
-https://studio-m360.de
+Vor Freigabe zusätzlich `start.bat --manual-review` ausführen.

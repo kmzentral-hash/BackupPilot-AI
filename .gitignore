@@ -221,3 +221,41 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# BackupPilot release exclusions
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.log
+*.sqlite*
+/tools/
+/backups/
+*.db
+*.db-*
+*.sqlite3*
+profiles.json
+autostart.json
+*.pem
+*.key
+*.zip
+TEST_REPORT*.txt
+*.pfx
+*.p12
+*.bak
+*.exe
+*.dll
+*.db-*
+*.sqlite-wal
+*.sqlite-shm
+credentials.json
+password.txt
+id_rsa
+id_ed25519
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+/Backup Archiv/
+/logs/
+/BackupPilot-Repo-*/
