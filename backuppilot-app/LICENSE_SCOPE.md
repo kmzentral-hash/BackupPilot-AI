@@ -1,8 +1,8 @@
-# Lizenzzuordnung / License scope
+# License Scope
 
-- Bestehende Root-Dateien und ältere Commits: ursprüngliche Lizenzhinweise bleiben bestehen (im vorhandenen Repository Apache-2.0 laut lokalem Dokumentvergleich). Keine rückwirkende Neulizenzierung.
-- Anwendung unter `backuppilot-app/`: ausdrücklich MIT-lizenzierter eigener Quellcode, siehe `LICENSE`. Frühere oder fremde Lizenzhinweise bleiben unberührt.
-- Logo und Markenkennzeichen: nicht Teil der Softwarefreigabe, siehe `BRANDING.md`.
-- Restic und Python: separate Fremdkomponenten, nicht als ausführbare Dateien mitgeliefert; jeweilige Lizenzbedingungen beachten.
-
-Diese Zuordnung ist eine Dokumentation, keine Feststellung der Rechteinhaberschaft. Vor öffentlicher Freigabe müssen Rechte, Lizenzhinweise und sämtliche historischen Inhalte geprüft werden. Keine Zusicherung einer vollständigen Haftungsfreiheit.
+- Current Studio M360 source code and documentation: MIT.
+- Previously granted Apache-2.0 and MIT rights remain valid.
+- Third-party components retain their original licenses.
+- Copyright and attribution notices must be preserved.
+- Branding and logos are excluded from the software license.
+- Python and Restic retain their respective licenses.

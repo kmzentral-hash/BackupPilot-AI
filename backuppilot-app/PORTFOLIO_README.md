@@ -7,4 +7,4 @@ Release Candidate 0.2.3: Vor Veröffentlichung `start.bat --release-check` ausf�
 
 Vor Freigabe zusätzlich `start.bat --manual-review` ausführen.
 
-Lizenzbereiche: Die bestehende Apache-2.0-Lizenz der Root-Dateien bleibt erhalten, die ausdrücklich MIT-lizenzierte Anwendung behält ihre Lizenz. Siehe [Lizenzzuordnung](backuppilot-app/LICENSE_SCOPE.md). Rechte Dritter und Marken sind gesondert zu prüfen.
+Lizenz: MIT fuer eigenen Quellcode. Historische Lizenzrechte, Fremdlizenzen und Markenrechte bleiben unberuehrt.
