@@ -668,7 +668,6 @@ Die Schwerpunkte umfassen:
 
 Die weiteren Projekte können sich in unterschiedlichen Entwicklungsstadien befinden.
 
-**Website:** https://studio-m360.de
 
 **GitHub:** https://github.com/kmzentral-hash
 
