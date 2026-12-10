@@ -7,7 +7,7 @@ import time
 import webbrowser
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from .engine import Engine
+from .engine import Engine, ResticLockError
 from . import profiles, selftest, folders
 from .activity import Activity
 
@@ -41,6 +41,7 @@ class State:
             self.job.setdefault("progress", {}).update(progress)
 
     def _work(self, action, data):
+        error_code = None
         try:
             if action == 'selftest':
                 output = selftest.run(self.scan['restic'])
@@ -55,10 +56,14 @@ class State:
                     output = [{'id':x['id'],'time':x.get('time',''),'paths':x.get('paths',[])} for x in output]
                 else: output = getattr(engine, action)()
             status = 'success'
+        except ResticLockError as exc:
+            status = 'error'; output = str(exc); error_code = 'restic_lock'
         except Exception as exc:
             status = 'error'; output = str(exc)
         with self.lock:
             self.job.update(status=status, output=output, finished=time.time())
+            if error_code is not None:
+                self.job['error_code'] = error_code
             self.history.insert(0, {k:self.job[k] for k in ('action','status','started','finished')})
             self.history = self.history[:100]
             try: self.activity.add(self.job)

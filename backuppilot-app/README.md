@@ -1,4 +1,4 @@
-# BackupPilot AI v0.2.3
+# BackupPilot AI v0.2.4
 
 Experimentelles Open-Source-Portfolio-Projekt von STUDIO M360°. Lokale verschlüsselte Datensicherung mit Restic, Browser-Dashboard, Backup-Profilen, SQLite-Verlauf und Wiederherstellung. Keine Cloud-Pflicht, keine Python-Drittanbieterpakete zur Laufzeit.
 
@@ -23,7 +23,7 @@ Quell- und Zielordner trennen. Restore ausschließlich in einen separaten leeren
 ## Aktualisierung und Lizenz
 Für ein lokales Update ein geprüftes Quellcode-ZIP vollständig in einen separaten lokalen Ordner entpacken, die laufende Anwendung schließen und dort `start.bat` ausführen. Ein separater Installer ist nicht Bestandteil dieses Checkouts. Profile bleiben außerhalb des Projektordners. Kein universeller AutoFix und kein garantierter Schutz bei Stromausfall. MIT-Lizenz für eigenen Quellcode, Original-Logo und Markenkennzeichen ausgenommen; historische Logo-Dateien sind nicht Bestandteil dieses Pakets. Restic separat installiert und lizenziert. Siehe LICENSE, DISCLAIMER.md, PRIVACY.md, SECURITY.md und PUBLISHING.md. Keine zugesicherte Eignung oder Supportleistung; zwingendes Recht bleibt unberührt. Vor produktivem Einsatz eigene Wiederherstellungstests durchführen.
 
-## Release Candidate 0.2.3
+## Release Candidate 0.2.4
 Vor Veröffentlichung `start.bat --release-check` ausführen. Gitleaks (offizielles Release, lokal installiert und im PATH) ist erforderlich; ohne Scanner bleibt die Freigabe blockiert. Der Bericht enthält nur Status und Dateinamen, keine Scanner-Rohdaten. Manuelle Prüfung bleibt erforderlich. Keine automatische Veröffentlichung.
 
 `start.bat --manual-review` prüft zusätzlich Root-Dokumente und zählt öffentlich sichtbare Commit-E-Mail-Adressen (ohne Werte auszugeben). Unterschiede müssen manuell bewertet werden.

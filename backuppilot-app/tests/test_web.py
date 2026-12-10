@@ -3,7 +3,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
-from backuppilot.webapp import Server, State, serve
+from backuppilot.webapp import ResticLockError, Server, State, serve
 
 class WebTests(unittest.TestCase):
  def setUp(self):
@@ -82,6 +82,35 @@ class WebTests(unittest.TestCase):
     if s['job']['status']!='running':break
     time.sleep(.01)
    self.assertEqual(s['job']['status'],'success');self.assertEqual(len(s['history']),1)
+ def test_lock_error_guidance_and_next_job(self):
+  self.assertIn(b'id="lock-guidance" role="status" hidden',self.req('/',token=False)[1])
+  def finished():
+   for _ in range(120):
+    result=json.loads(self.req('/api/status')[1])
+    if result['job']['status']!='running':return result
+    time.sleep(.015)
+   self.fail('API job did not finish')
+  data={'action':'check','repo':'fixture-repository','password':'private-test-password'}
+  with patch('backuppilot.webapp.Engine') as engine:
+   engine.return_value.check.side_effect=ResticLockError()
+   self.assertEqual(self.req('/api/job',data)[0],200)
+   result=finished()
+   self.assertEqual(result['job']['error_code'],'restic_lock')
+   self.assertEqual(result['job']['status'],'error')
+   self.assertIn('Warte, bis alle Restic-',result['job']['output'])
+   self.assertNotIn(data['password'],json.dumps(result))
+   self.assertEqual(result['history'][0]['status'],'error')
+   engine.return_value.check.side_effect=RuntimeError('generic lock word; not a lock exit status')
+   self.assertEqual(self.req('/api/job',data)[0],200)
+   result=finished()
+   self.assertEqual(result['job']['status'],'error')
+   self.assertNotIn('error_code',result['job'])
+   engine.return_value.check.side_effect=None
+   engine.return_value.check.return_value='integrity ok'
+   self.assertEqual(self.req('/api/job',data)[0],200)
+   result=finished()
+   self.assertEqual(result['job']['status'],'success')
+   self.assertNotIn('error_code',result['job'])
  def test_unknown(self):self.assertEqual(self.req('/api/job',{'action':'delete'})[0],400)
  def test_schedule(self):
   source=self.path/'source';source.mkdir()

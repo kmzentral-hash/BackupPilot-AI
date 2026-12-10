@@ -1,4 +1,4 @@
-# BackupPilot AI v0.2.3
+# BackupPilot AI v0.2.4
 
 Experimentelle, kostenlose Vorabversion für Windows. Eigener Quellcode: MIT.
 
@@ -7,7 +7,8 @@ Experimentelle, kostenlose Vorabversion für Windows. Eigener Quellcode: MIT.
 - Backup-Profile ohne gespeichertes Repository-Passwort, lokaler SQLite-Verlauf und Zeitplan bei laufender Anwendung.
 - Windows-Starter, die Paketdateien und ihre SHA-256-Prüfsumme sind separat verfügbar. Python 3.10+ und Restic sind nicht enthalten.
 - Kein Docker, kein integriertes LLM, keine automatische Retention. Keine historischen Logo-Dateien im Paket.
+- Restic-Sperrfehler (Exitcode 11) erhalten eine separate, nicht destruktive Handlungsanleitung. Kein Entsperren oder Umgehen der Sperre.
 
 ## Abnahme dieser Vorabversion
 
-49 Regressionstests und ein echtes Restic-Backup mit Integritätsprüfung, Restore und SHA-256-Vergleich unter Windows bestanden. Nur synthetische Dateien verwendet. Lokale Secret-Prüfungen mit Gitleaks für Historie und Paketkandidat bestanden. Kein Nachweis einer Cloud-CI-Abnahme oder eines Produktionsbetriebs. Vor produktivem Einsatz eigene Restore-Tests durchführen.
+Lokaler Windows-Prüfumfang: Regressionstests, Auswertung von Restic-Sperrfehlern, echtes Restic-Backup mit Integritätsprüfung, Restore und SHA-256-Vergleich. Ausschließlich synthetische Testdateien. Keine Cloud-CI-Abnahme oder Produktionsfreigabe. Vor produktivem Einsatz eigene Restore-Tests durchführen.

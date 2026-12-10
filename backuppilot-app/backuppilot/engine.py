@@ -34,6 +34,21 @@ def snapshot_path(source, windows):
     return p.as_posix()
 
 
+RESTIC_LOCK_EXIT_CODE = 11
+
+
+class ResticLockError(RuntimeError):
+    """Restic could not acquire a repository lock (not proof of a stale lock)."""
+
+    def __init__(self):
+        super().__init__(
+            'Restic konnte das Repository nicht sperren. Ein anderer Vorgang kann es gerade nutzen. '
+            'Warte, bis alle Restic-Vorgänge für dieses Repository beendet sind. '
+            'Prüfe nach einem Abbruch zuerst die Integrität. Bleibt die Sperre bestehen, '
+            'folge der Restic-Hilfe im README. BackupPilot entfernt keine Sperren.'
+        )
+
+
 class Engine:
     def __init__(self, executable, repo, password):
         self.exe = str(Path(executable).resolve()) if executable else shutil.which('restic')
@@ -50,6 +65,8 @@ class Engine:
         result = subprocess.run([self.exe, '-r', str(self.repo), *args], env=env,
                                 stdin=subprocess.DEVNULL, capture_output=True, text=True,
                                 encoding='utf-8', errors='replace', shell=False, timeout=86400)
+        if result.returncode == RESTIC_LOCK_EXIT_CODE:
+            raise ResticLockError()
         output = (result.stdout + '\n' + result.stderr).replace(self.password, '[REDACTED]')
         if result.returncode:
             raise RuntimeError(f'Restic Exit {result.returncode}: {output[-4000:]}')
@@ -86,6 +103,8 @@ class Engine:
                     elif record.get('message_type') == 'summary':
                         summary = {k:record[k] for k in ('files_new','files_changed','files_unmodified','total_files_processed','total_bytes_processed','snapshot_id') if k in record}
                 code = proc.wait()
+                if code == RESTIC_LOCK_EXIT_CODE:
+                    raise ResticLockError()
                 if code: raise RuntimeError(f'Restic Backup Exit {code}; Diagnose und Repository prüfen.')
                 if summary is None: raise RuntimeError('Restic lieferte keine Backup-Zusammenfassung.')
                 callback({'percent_done':1.0})

@@ -40,7 +40,7 @@ class App:
         ttk.Button(side,text='Neues Backup einrichten',command=self.wizard).pack(fill='x',pady=8)
         ttk.Button(side,text='Profil speichern',command=self.save_profile).pack(fill='x',pady=8)
         ttk.Button(side,text='Profil laden',command=self.load_profile).pack(fill='x',pady=8)
-        ttk.Label(side,text='LOCAL FIRST  •  v0.2.3').pack(side='bottom',anchor='w')
+        ttk.Label(side,text='LOCAL FIRST  •  v0.2.4').pack(side='bottom',anchor='w')
         frame = ttk.Frame(root, padding=26)
         frame.pack(side='left',fill='both', expand=True)
         frame.columnconfigure(1, weight=1)

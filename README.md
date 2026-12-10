@@ -4,7 +4,7 @@
 
 **Ein Open-Source-Tool von Mauswerk AI** · Tool 03 von 4 · Automatisierte Datensicherung und Wiederherstellung
 
-![Version](https://img.shields.io/badge/Version-0.2.3-yellow)
+![Version](https://img.shields.io/badge/Version-0.2.4-yellow)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Platform](https://img.shields.io/badge/Platform-Windows-blue)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
@@ -26,7 +26,7 @@ BackupPilot AI benötigt kein Cloud-Konto, keine kostenpflichtige Mitgliedschaft
 
 Entwickelt als eines der vier Open-Source-Tools von **Mauswerk AI** (vormals STUDIO M360°), demonstriert das Projekt moderne Local-First-Softwareentwicklung, sichere Prozessintegration und automatisierte Windows-Installationsabläufe.
 
-> **Hinweis zum aktuellen Stand:** BackupPilot AI arbeitet in Version 0.2.3 ausschließlich deterministisch mit Restic. Eine lokale KI-Anbindung über Ollama ist geplant, aber noch nicht implementiert.
+> **Hinweis zum aktuellen Stand:** BackupPilot AI arbeitet in Version 0.2.4 ausschließlich deterministisch mit Restic. Eine lokale KI-Anbindung über Ollama ist geplant, aber noch nicht implementiert.
 
 ---
 
@@ -51,9 +51,9 @@ Die Kontrolle über Daten, Speicherorte und Passwörter verbleibt beim Anwender.
 
 ### Gemeinsame Produktphilosophie von Mauswerk AI
 
-Alle fünf Mauswerk-AI-Tools folgen derselben Produktphilosophie. Der Umsetzungsstand in BackupPilot AI 0.2.3 ist jeweils ehrlich ausgewiesen:
+Alle vier Mauswerk-AI-Tools folgen derselben Produktphilosophie. Der Umsetzungsstand in BackupPilot AI 0.2.4 ist jeweils ehrlich ausgewiesen:
 
-| Grundsatz | Stand in BackupPilot AI 0.2.3 |
+| Grundsatz | Stand in BackupPilot AI 0.2.4 |
 |---|---|
 | Open Source unter MIT-Lizenz | Umgesetzt (siehe [LICENSE](LICENSE)) |
 | Lokale KI mit Ollama | Geplant – derzeit deterministische Restic-Verarbeitung ohne KI |
@@ -561,7 +561,7 @@ Der dargestellte Dateibaum ist eine vereinfachte Übersicht der zentralen Einsti
 
 ## 17. Entwicklungsstatus und Roadmap
 
-### Aktueller Stand: Version 0.2.3
+### Aktueller Stand: Version 0.2.4
 
 BackupPilot AI ist ein experimenteller Release Candidate. Der Quellcode ist öffentlich; verfügbare geprüfte Pakete und ihre SHA-256-Prüfsummen stehen unter [GitHub Releases](https://github.com/kmzentral-hash/BackupPilot-AI/releases).
 
@@ -600,6 +600,17 @@ Insbesondere verfügt die aktuelle Version trotz des Projektnamens noch über ke
 - Die Anwendung ersetzt keine unternehmensweite Disaster-Recovery-Strategie.
 
 ---
+
+### Wenn Restic das Repository nicht sperren kann
+
+Restic ab 0.17.0 meldet diesen Fall mit Exitcode 11. Der Hinweis unterscheidet nicht,
+ob gerade ein anderer Vorgang läuft oder nach einem Abbruch eine Sperre verblieben
+ist. Warte, bis alle Restic-Vorgänge für das betroffene Repository beendet sind.
+Prüfe nach einem Abbruch zunächst die Integrität. Bleibt die Sperre bestehen, nutze
+die [offizielle Restic-Fehlerhilfe](https://restic.readthedocs.io/en/stable/077_troubleshooting.html)
+oder hole Unterstützung. BackupPilot entfernt keine Sperren und umgeht keine
+Sperrprüfung. Lösche keine Sperrdateien von Hand und erzwinge keine Freigabe,
+wenn eine Nutzung durch andere Prozesse nicht ausgeschlossen ist.
 
 ## 19. Mitwirken
 
@@ -691,7 +702,7 @@ Alle Tools teilen dieselbe Produktphilosophie:
 |---|---|---|---|
 | 01 | UpdatePilot AI | Intelligente Software- und Systemupdates | `v1.0.0-rc1` |
 | 02 | PerformancePilot AI | Lokale Windows-Systemdiagnose | Windows-Vorschau |
-| 03 | BackupPilot AI | Automatisierte Datensicherung und Wiederherstellung | `v0.2.3` RC |
+| 03 | BackupPilot AI | Automatisierte Datensicherung und Wiederherstellung | `v0.2.4` RC |
 | 04 | BelegFlow AI | Intelligente Belegverarbeitung, Buchhaltungsvorbereitung und Dokumentenarchivierung | `v1.0.0-rc2` |
 
 Die Projekte befinden sich in unterschiedlichen Entwicklungsstadien. Die Produktphilosophie beschreibt die gemeinsame Zielarchitektur; nicht jeder Grundsatz ist in jedem Tool bereits vollständig umgesetzt.

@@ -1,3 +1,6 @@
+## 0.2.4
+- Eindeutige Restic-Sperrfehler werden im Dashboard erklärt. Es gibt keine automatische Entsperrung.
+
 ## 0.2.3
 - Lokaler Freigabebericht, Lizenzzuordnung und WinGet-Pfaderkennung für Gitleaks.
 
