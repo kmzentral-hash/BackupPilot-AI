@@ -2,7 +2,7 @@
 
 ### Intelligente lokale Datensicherung. Verschlüsselt. Unabhängig. Open Source.
 
-**Ein Softwareprojekt von STUDIO M360°**
+**Ein Open-Source-Tool von Mauswerk AI** · Tool 03 von 4 · Automatisierte Datensicherung und Wiederherstellung
 
 ![Version](https://img.shields.io/badge/Version-0.2.3-yellow)
 ![License](https://img.shields.io/badge/License-MIT-green)
@@ -24,7 +24,9 @@ Im Mittelpunkt stehen Datenschutz, Datensouveränität, Benutzerfreundlichkeit u
 
 BackupPilot AI benötigt kein Cloud-Konto, keine kostenpflichtige Mitgliedschaft und keinen externen KI-Dienst.
 
-Entwickelt als Bestandteil des Softwareportfolios von **STUDIO M360°**, demonstriert das Projekt moderne Local-First-Softwareentwicklung, sichere Prozessintegration und automatisierte Windows-Installationsabläufe.
+Entwickelt als eines der vier Open-Source-Tools von **Mauswerk AI** (vormals STUDIO M360°), demonstriert das Projekt moderne Local-First-Softwareentwicklung, sichere Prozessintegration und automatisierte Windows-Installationsabläufe.
+
+> **Hinweis zum aktuellen Stand:** BackupPilot AI arbeitet in Version 0.2.3 ausschließlich deterministisch mit Restic. Eine lokale KI-Anbindung über Ollama ist geplant, aber noch nicht implementiert.
 
 ---
 
@@ -46,6 +48,21 @@ BackupPilot AI verfolgt folgende Grundprinzipien:
 - Wartbare und modulare Softwarearchitektur
 
 Die Kontrolle über Daten, Speicherorte und Passwörter verbleibt beim Anwender.
+
+### Gemeinsame Produktphilosophie von Mauswerk AI
+
+Alle fünf Mauswerk-AI-Tools folgen derselben Produktphilosophie. Der Umsetzungsstand in BackupPilot AI 0.2.3 ist jeweils ehrlich ausgewiesen:
+
+| Grundsatz | Stand in BackupPilot AI 0.2.3 |
+|---|---|
+| Open Source unter MIT-Lizenz | Umgesetzt (siehe [LICENSE](LICENSE)) |
+| Lokale KI mit Ollama | Geplant – derzeit deterministische Restic-Verarbeitung ohne KI |
+| Datenschutz und Offline-First | Umgesetzt – lokaler Betrieb, keine integrierte Telemetrie |
+| Intelligente, selbstheilende `start.bat` | Teilweise – Komponentenprüfung, Restic-Erkennung und Installation nur nach Freigabe |
+| Keine Docker-Pflicht | Umgesetzt |
+| Keine verpflichtenden Abonnements | Umgesetzt |
+| Eigenständiges GitHub-Repository | Umgesetzt (`kmzentral-hash/BackupPilot-AI`) |
+| Kostenfreie kommerzielle Nutzbarkeit des eigenen Quellcodes | Umgesetzt im Rahmen der MIT-Lizenz |
 
 ---
 
@@ -111,6 +128,8 @@ Geöffnete Datenbanken und laufende Anwendungen können besondere Sicherungsanfo
 
 Die Anwendung verwendet zur Laufzeit keine zusätzlichen Python-Drittanbieterbibliotheken.
 
+> **Technische Pfade:** Aus Kompatibilitätsgründen verwendet die Anwendung weiterhin die bisherigen technischen Bezeichner, unter anderem `%LOCALAPPDATA%\STUDIO-M360\bin\restic.exe` (zusätzlicher Suchort für Restic), `%LOCALAPPDATA%\STUDIO-M360\BackupPilot\profiles.json` (Profile) und den Autostart-Eintrag `STUDIO-M360-BackupPilot.bat`. Die Umbenennung zu Mauswerk AI betrifft derzeit nur die Dokumentation.
+
 ---
 
 ## 6. Installation
@@ -167,7 +186,7 @@ Der Starter unterstützt:
 - Automatisierte Selbsttests
 - Unterstützende Release-Prüfungen
 
-Nach erfolgreichem Anwendungsstart wird das lokale Dashboard verwendet.
+Nach erfolgreichem Anwendungsstart wählt das Betriebssystem einen freien Port auf `127.0.0.1`. Der Starter zeigt die aktive Sitzungsadresse im Terminal und öffnet das Dashboard standardmäßig im Browser.
 
 Der Starter verändert keine Windows-Sicherheitsrichtlinien und soll keine unnötigen Administratorrechte anfordern.
 
@@ -245,8 +264,18 @@ BackupPilot AI unterstützt neben der grafischen Benutzeroberfläche verschieden
 ### Systemkomponenten prüfen
 
 ```powershell
-.\start.bat --check
+.\start.bat --check-only
 ```
+
+`--check` bleibt als Alias verfügbar. Beide Optionen prüfen nur lokale Komponenten, ohne Browserstart, Installation oder Sicherung.
+
+### Lokalen Server ohne automatisches Browserfenster starten
+
+```powershell
+.\start.bat --no-browser
+```
+
+Die aktive Sitzungsadresse steht im Terminal. Weitere Optionen zeigt `./start.bat --help`.
 
 ### Automatisierten Backup-Selbsttest ausführen
 
@@ -534,7 +563,7 @@ Der dargestellte Dateibaum ist eine vereinfachte Übersicht der zentralen Einsti
 
 ### Aktueller Stand: Version 0.2.3
 
-BackupPilot AI befindet sich im Stadium eines experimentellen Release Candidates.
+BackupPilot AI ist ein experimenteller Release Candidate. Der Quellcode ist öffentlich; verfügbare geprüfte Pakete und ihre SHA-256-Prüfsummen stehen unter [GitHub Releases](https://github.com/kmzentral-hash/BackupPilot-AI/releases).
 
 Der aktuelle Funktionsumfang konzentriert sich auf lokale verschlüsselte Datensicherung, Profile, Zeitplanung, Wiederherstellung und Systemdiagnose.
 
@@ -619,7 +648,7 @@ Separat lizenzierte Drittanbieterkomponenten behalten ihre jeweiligen Lizenzbedi
 
 Restic wird unabhängig vom Projekt bereitgestellt und verwendet eine eigene Open-Source-Lizenz.
 
-Original-Logos und Markenkennzeichen von STUDIO M360° sind von der allgemeinen Softwarelizenz ausgenommen.
+Die aktuelle Version verwendet ein typografisches BP-Zeichen und liefert keine historischen Logo-Dateien mit. Frühere Original-Logos und Markenkennzeichen sind von der allgemeinen Softwarelizenz ausgenommen.
 
 Siehe [LICENSE](LICENSE).
 
@@ -641,32 +670,31 @@ Weitere Informationen: [DISCLAIMER.md](backuppilot-app/DISCLAIMER.md).
 
 ---
 
-## 23. Über STUDIO M360°
+## 23. Über Mauswerk AI
 
-STUDIO M360° steht für die Entwicklung moderner, lokal betreibbarer und datenschutzorientierter Softwarelösungen.
+Mauswerk AI (vormals STUDIO M360°) entwickelt fünf eigenständige, lokal betreibbare und datenschutzorientierte Open-Source-Tools.
 
-Die Schwerpunkte umfassen:
+Alle Tools teilen dieselbe Produktphilosophie:
 
-- Full-Stack-Softwareentwicklung
-- Lokale KI-Infrastrukturen
-- Open-Source-Anwendungen
-- Automatisierung
-- Datenschutzorientierte Softwarearchitektur
-- Digitale Assistenzsysteme
-- Prozessoptimierung
-- Benutzerfreundliche Webanwendungen
+- Open Source unter MIT-Lizenz
+- Lokale KI mit Ollama
+- Datenschutz und Offline-First
+- Intelligente, selbstheilende `start.bat`
+- Keine Docker-Pflicht
+- Keine verpflichtenden Abonnements
+- Eigenständige GitHub-Repositories
+- Kostenfreie kommerzielle Nutzbarkeit des eigenen Quellcodes
 
-### Softwareportfolio
+### Die vier Open-Source-Tools von Mauswerk AI
 
-| Projekt | Schwerpunkt |
-|---|---|
-| BackupPilot AI | Lokale Datensicherung |
-| BelegFlow AI | Intelligente Dokumenten- und Finanzverwaltung |
-| UpdatePilot AI | Softwareaktualisierung |
-| PerformancePilot AI | Systemdiagnose und Optimierung |
-| LumOffice AI | Lokale intelligente Office-Anwendungen |
+| Nr. | Software | Funktion | Stand |
+|---|---|---|---|
+| 01 | UpdatePilot AI | Intelligente Software- und Systemupdates | `v1.0.0-rc1` |
+| 02 | PerformancePilot AI | Lokale Windows-Systemdiagnose | Windows-Vorschau |
+| 03 | BackupPilot AI | Automatisierte Datensicherung und Wiederherstellung | `v0.2.3` RC |
+| 04 | BelegFlow AI | Intelligente Belegverarbeitung, Buchhaltungsvorbereitung und Dokumentenarchivierung | `v1.0.0-rc2` |
 
-Die weiteren Projekte können sich in unterschiedlichen Entwicklungsstadien befinden.
+Die Projekte befinden sich in unterschiedlichen Entwicklungsstadien. Die Produktphilosophie beschreibt die gemeinsame Zielarchitektur; nicht jeder Grundsatz ist in jedem Tool bereits vollständig umgesetzt.
 
 
 **GitHub:** https://github.com/kmzentral-hash
@@ -679,4 +707,4 @@ Die weiteren Projekte können sich in unterschiedlichen Entwicklungsstadien befi
 
 Local First · Open Source · Privacy by Design
 
-Copyright © 2026 STUDIO M360°
+Ein Open-Source-Tool von Mauswerk AI · © 2026 · Lizenztext siehe [LICENSE](LICENSE)

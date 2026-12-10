@@ -13,7 +13,7 @@ from tkinter import simpledialog
 class App:
     def __init__(self, root):
         self.root = root
-        root.title('STUDIO M360 | BackupPilot AI 0.1.5')
+        root.title('BackupPilot AI')
         root.geometry('1050x760')
         root.configure(bg='#181818')
         style = ttk.Style(root)
@@ -34,23 +34,22 @@ class App:
         self.status = tk.StringVar(value='Bereit')
         self.started = 0
         side = ttk.Frame(root, padding=22); side.pack(side='left',fill='y')
-        ttk.Label(side,text='STUDIO M360°',style='Brand.TLabel').pack(anchor='w',pady=(12,24))
+        ttk.Label(side,text='BackupPilot AI',style='Brand.TLabel').pack(anchor='w',pady=(12,24))
         for label in ('01  Konfiguration','02  Datensicherung','03  Integrität','04  Wiederherstellung'):
             ttk.Label(side,text=label).pack(anchor='w',pady=12)
         ttk.Button(side,text='Neues Backup einrichten',command=self.wizard).pack(fill='x',pady=8)
         ttk.Button(side,text='Profil speichern',command=self.save_profile).pack(fill='x',pady=8)
         ttk.Button(side,text='Profil laden',command=self.load_profile).pack(fill='x',pady=8)
-        ttk.Label(side,text='LOCAL FIRST  •  v0.1.5').pack(side='bottom',anchor='w')
+        ttk.Label(side,text='LOCAL FIRST  •  v0.2.3').pack(side='bottom',anchor='w')
         frame = ttk.Frame(root, padding=26)
         frame.pack(side='left',fill='both', expand=True)
         frame.columnconfigure(1, weight=1)
         header = ttk.Frame(frame)
         header.grid(row=0,column=0,columnspan=3,sticky='ew',pady=(0,16))
-        self.logo = tk.PhotoImage(file=str(Path(__file__).with_name('logo.png')))
-        ttk.Label(header,image=self.logo).pack(side='left',padx=(0,18))
+        ttk.Label(header,text='BP',style='Brand.TLabel').pack(side='left',padx=(0,18))
         brand = ttk.Frame(header); brand.pack(side='left')
         ttk.Label(brand,text='BackupPilot AI',style='Brand.TLabel').pack(anchor='w')
-        ttk.Label(brand,text='STUDIO M360°  |  Lokale Datensicherung').pack(anchor='w')
+        ttk.Label(brand,text='Mauswerk AI  |  Lokale Datensicherung').pack(anchor='w')
         labels = [('exe','Restic (leer = PATH)'),('source','Quellordner'),('repo','Backup-Repository'),('password','Passwort'),('snapshot','Snapshot-ID'),('target','Restore-Ziel'),('interval','Intervall (Minuten)')]
         for i,(key,label) in enumerate(labels,1):
             ttk.Label(frame,text=label).grid(row=i,column=0,sticky='w',pady=4)

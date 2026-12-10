@@ -111,7 +111,7 @@ class Handler(BaseHTTPRequestHandler):
             if not self.authorized(): return self.send(403,{'error':'Sitzung erforderlich'})
             try: return self.send(200,self.server.state.status())
             except Exception: return self.send(500,{'error':'Profildaten konnten nicht gelesen werden.'})
-        assets = {'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','application/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8'),'/logo.jpg':('logo.jpg','image/jpeg')}
+        assets = {'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','application/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}
         if self.path not in assets: return self.send(404,{'error':'Nicht gefunden'})
         name,mime=assets[self.path]; self.send(200,(WEB/name).read_bytes(),mime)
     def do_POST(self):
@@ -134,12 +134,13 @@ class Handler(BaseHTTPRequestHandler):
             self.send(200,{'ok':True})
         except (ValueError, KeyError, TypeError, OSError) as exc: self.send(400,{'error':str(exc)})
 
-def serve(scan):
+def serve(scan, *, open_browser=True):
     server=Server(State(scan)); url=f'http://{server.host}/#{server.token}'
     print('Lokale Oberfläche: '+url,flush=True)
     print('Terminal offen lassen. Strg+C beendet den Server und den Sitzungszeitplan.',flush=True)
-    webbrowser.open(url)
-    try: server.serve_forever()
+    try:
+        if open_browser: webbrowser.open(url)
+        server.serve_forever()
     except KeyboardInterrupt: pass
     finally:
         server.state.stop_event.set(); server.server_close()
