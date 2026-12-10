@@ -86,7 +86,7 @@ Alle vier Mauswerk-AI-Tools folgen derselben Produktphilosophie. Der Umsetzungss
 | Benutzerautostart | Optionaler Start nach Windows-Anmeldung |
 | Systemdiagnose | Prüfung benötigter Systemkomponenten |
 | Selbsttest | Echtes Testbackup mit Wiederherstellung und SHA-256-Vergleich |
-| Update-Unterstützung | Kontrollierte lokale Aktualisierung |
+| Aktualisierung | Manuelles Update aus geprüftem Quellcode-ZIP; optionaler SHA-256-geprüfter Release-Download, kein integrierter Installer |
 | Release-Prüfung | Sicherheits- und Veröffentlichungsprüfungen |
 
 ---
@@ -494,19 +494,17 @@ Ein vollständig unbeaufsichtigter Start vor der Windows-Anmeldung wird gegenwä
 
 Aktualisierungen sollten ausschließlich aus vertrauenswürdigen Projektquellen bezogen werden.
 
-Empfohlener Ablauf:
+Die aktuelle Version enthält keinen integrierten Installer oder automatischen Updater. `--download-release TAG SHA256` lädt ausschließlich ein veröffentlichtes Quellcode-ZIP herunter und prüft dessen SHA-256; es installiert oder startet nichts. Dafür werden GitHub CLI (`gh`) und eine unabhängig bezogene, vertrauenswürdige Prüfsumme benötigt.
+
+Für ein manuelles Update:
 
 1. Laufende Backup-Vorgänge abschließen.
 2. BackupPilot AI vollständig beenden.
 3. Vorhandene Konfigurationen und wichtige Daten sichern.
-4. Das geprüfte Aktualisierungspaket beziehen.
-5. Das Paket außerhalb des bestehenden Repository-Ordners entpacken.
-6. Die enthaltene Installationsroutine ausführen.
-7. Die Systemprüfung und den Selbsttest wiederholen.
+4. Ein geprüftes Quellcode-ZIP beziehen und außerhalb des bestehenden Repository-Ordners entpacken.
+5. Im neuen Ordner `start.bat` ausführen und Systemprüfung sowie Selbsttest wiederholen.
 
-Die Update-Mechanismen können bekannte Dateien sichern und bei abgefangenen Installationsfehlern zurückrollen.
-
-Es besteht keine Garantie für eine automatische Wiederherstellung bei Stromausfällen, Hardwaredefekten oder sämtlichen denkbaren Fehlerzuständen.
+Es gibt keinen automatischen Dateiaustausch und keinen Updater-Rollback. Profile und Verlauf verbleiben außerhalb des Projektordners; lokale Änderungen am Quellcode müssen separat erhalten und geprüft werden.
 
 ---
 

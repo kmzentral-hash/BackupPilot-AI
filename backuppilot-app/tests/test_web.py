@@ -116,3 +116,17 @@ class WebTests(unittest.TestCase):
   source=self.path/'source';source.mkdir()
   self.assertEqual(self.req('/api/schedule',{'source':str(source),'repo':str(self.path/'repo'),'interval':60,'password':'secret'})[0],200)
   self.assertTrue(json.loads(self.req('/api/status')[1])['scheduled']);self.req('/api/stop',{});self.assertFalse(json.loads(self.req('/api/status')[1])['scheduled'])
+ def test_schedule_waits_for_busy_job_instead_of_skipping_it(self):
+  source=self.path/'source';source.mkdir();self.state.job={'status':'running'}
+  started=threading.Event()
+  def backup(source,callback):
+   started.set();return {'snapshot_id':'scheduled'}
+  with patch('backuppilot.webapp.profiles.validate',return_value={'source':str(source),'repo':str(self.path/'repo'),'interval':0.001}),patch('backuppilot.webapp.Engine') as engine:
+   engine.return_value.backup_progress.side_effect=backup
+   self.state.schedule({'password':'secret'})
+   time.sleep(0.09)
+   self.assertFalse(started.is_set())
+   with self.state.lock:self.state.job['status']='success'
+   self.assertTrue(started.wait(1))
+   self.state.stop_event.set()
+   self.state.scheduler.join(1)

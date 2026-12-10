@@ -82,8 +82,14 @@ class State:
                     if self.stop_event.wait(p['interval']*60):
                         self.next_run = None
                         return
-                    try: self.start('backup', {**p,'password':password})
-                    except ValueError: pass
+                    while not self.stop_event.is_set():
+                        with self.lock:
+                            if self.job['status'] != 'running':
+                                self.start('backup', {**p,'password':password})
+                                break
+                        if self.stop_event.wait(0.25):
+                            self.next_run = None
+                            return
             self.scheduler = threading.Thread(target=loop, daemon=True); self.scheduler.start()
 
     def status(self):

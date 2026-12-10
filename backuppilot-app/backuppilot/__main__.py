@@ -112,13 +112,16 @@ class App:
             try:
                 if action=='selftest':
                     from .selftest import run
-                    result=run(s['exe']); self.events.put((result['status']=='PASS',str(result))); return
+                    result=run(s['exe']); self.events.put(('result',result['status']=='PASS',str(result))); return
                 e=Engine(s['exe'],s['repo'],s['password'])
+                if action=='backup':
+                    output=e.backup_progress(s['source'],lambda progress:self.events.put(('progress',progress)))
+                    self.events.put(('result',True,output)); return
                 args={'backup':(s['source'],),'restore':(s['snapshot'],s['target'],s['source'])}.get(action,())
                 output=getattr(e,action)(*args)
-                self.events.put((True,output))
+                self.events.put(('result',True,output))
             except Exception as exc:
-                self.events.put((False,str(exc)))
+                self.events.put(('result',False,str(exc)))
         threading.Thread(target=work,daemon=True).start()
 
     def enable(self):
@@ -137,10 +140,19 @@ class App:
     def poll(self):
         if self.busy:self.status.set(f'{self.action} läuft … {int(time.monotonic()-self.started)} s')
         try:
-            ok,msg=self.events.get_nowait(); self.busy=False
-            self.status.set('Erfolgreich' if ok else 'Fehler – Details unten')
-            self.log.configure(state='normal'); self.log.insert('end',msg+'\n'); self.log.see('end'); self.log.configure(state='disabled')
-            for b in self.buttons:b.configure(state='normal')
+            while True:
+                event=self.events.get_nowait()
+                if event[0]=='progress':
+                    progress=event[1]; percent=progress.get('percent_done')
+                    if isinstance(percent,(int,float)):
+                        files=f"{progress.get('files_done','–')}/{progress.get('total_files','–')} Dateien"
+                        mib=round(progress.get('bytes_done',0)/1048576)
+                        self.status.set(f"Backup läuft … {round(max(0,min(1,percent))*100)} % · {files} · {mib} MiB")
+                    continue
+                _,ok,msg=event; self.busy=False
+                self.status.set('Erfolgreich' if ok else 'Fehler – Details unten')
+                self.log.configure(state='normal'); self.log.insert('end',str(msg)+'\n'); self.log.see('end'); self.log.configure(state='disabled')
+                for b in self.buttons:b.configure(state='normal')
         except queue.Empty:pass
         if self.schedule and not self.busy and time.monotonic()>=self.schedule[0]:
             _,interval,s=self.schedule; self.schedule=(time.monotonic()+interval,interval,s); self.start('backup',s)
