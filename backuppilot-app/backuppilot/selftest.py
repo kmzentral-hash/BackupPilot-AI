@@ -18,7 +18,7 @@ def run(exe):
     try:
         source = base / 'synthetic'; source.mkdir()
         sample = source / 'backuppilot-test.txt'
-        sample.write_bytes(b'STUDIO M360 test\n' + secrets.token_bytes(128))
+        sample.write_bytes(b'MausOrbit test\n' + secrets.token_bytes(128))
         e = Engine(exe, str(base/'repository'), secrets.token_hex(32))
         for name, operation in [('init', e.init), ('backup', lambda: e.backup(str(source))), ('check', e.check)]:
             print('Selbsttest: '+name,flush=True); operation(); result['checks'].append(name)

@@ -1,5 +1,5 @@
 # BackupPilot AI
-Experimentelles Open-Source-Portfolio-Projekt von STUDIO M360°. Lokale verschlüsselte Datensicherung mit Restic. [Anleitung und Funktionen](backuppilot-app/README.md) · [Lizenz](backuppilot-app/LICENSE) · [Sicherheit](backuppilot-app/SECURITY.md) · [Rechtliche Hinweise](backuppilot-app/DISCLAIMER.md) · [Datenschutz](backuppilot-app/PRIVACY.md).
+Experimentelles Open-Source-Portfolio-Projekt von MausOrbit. Lokale verschlüsselte Datensicherung mit Restic. [Anleitung und Funktionen](backuppilot-app/README.md) · [Lizenz](backuppilot-app/LICENSE) · [Sicherheit](backuppilot-app/SECURITY.md) · [Rechtliche Hinweise](backuppilot-app/DISCLAIMER.md) · [Datenschutz](backuppilot-app/PRIVACY.md).
 
 Windows: `start.bat` startet die lokale Anwendung nach Komponentenprüfung. Python 3.10+ und Restic erforderlich. Vor produktivem Einsatz `start.bat --self-test` und eigene Restore-Tests durchführen. Keine zugesicherte Eignung oder Supportleistung; zwingendes Recht bleibt unberührt. Original-Logo und Markenkennzeichen ausgenommen. Vorabversion.
 

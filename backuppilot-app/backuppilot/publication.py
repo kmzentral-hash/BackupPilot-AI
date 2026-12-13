@@ -40,7 +40,7 @@ def scan_bytes(path,data):
     except UnicodeError: return ['encoding-review']
     return [name for name,pattern in RULES.items() if re.search(pattern,data)]
 
-LOGO_HASHES = {'11b1070cec8f22be2d683b634f9be16c255040bdbdb1fab645049ff20a47eee3', '72083adf6e972eb5794a527e624414ba24e64df608a54b1f958c0b6f12429d5b'} | {'72083adf6e972eb5794a527e624414ba24e64df608a54b1f958c0b6f12429d5b', '19bab2d1ee0dec7ad07c1d905b00146a4f3d31ca14a60c852bbe37954c9ac1f5'}  # populated from the three reviewed release logo assets below
+LOGO_HASHES = {'11b1070cec8f22be2d683b634f9be16c255040bdbdb1fab645049ff20a47eee3', '72083adf6e972eb5794a527e624414ba24e64df608a54b1f958c0b6f12429d5b', '19bab2d1ee0dec7ad07c1d905b00146a4f3d31ca14a60c852bbe37954c9ac1f5', '8904c64ef1d0579a5110cc121a992c36cbdca40d9903cf37488e948d966aee6b', '12fb820e25f58a8a95bfea9daa32ced5992e1e4bceb2a92015f3ae8542e1bd92'}  # populated from the reviewed release logo assets
 
 def audit(root,working=True):
     root=Path(root).resolve(); findings=[]; count=0; seen=set(); cache={}
