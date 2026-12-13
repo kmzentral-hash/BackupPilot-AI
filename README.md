@@ -4,7 +4,7 @@
 
 **Ein Open-Source-Tool von MausOrbit** · Tool 03 von 5 · Automatisierte Datensicherung und Wiederherstellung
 
-![Version](https://img.shields.io/badge/Version-0.2.3-yellow)
+![Version](https://img.shields.io/badge/Version-0.2.4-yellow)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Platform](https://img.shields.io/badge/Platform-Windows-blue)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
@@ -86,7 +86,7 @@ Alle fünf MausOrbit-Tools folgen derselben Produktphilosophie. Der Umsetzungsst
 | Benutzerautostart | Optionaler Start nach Windows-Anmeldung |
 | Systemdiagnose | Prüfung benötigter Systemkomponenten |
 | Selbsttest | Echtes Testbackup mit Wiederherstellung und SHA-256-Vergleich |
-| Update-Unterstützung | Kontrollierte lokale Aktualisierung |
+| Aktualisierung | Manuelles Update aus geprüftem Quellcode-ZIP; optionaler SHA-256-geprüfter Release-Download, kein integrierter Installer |
 | Release-Prüfung | Sicherheits- und Veröffentlichungsprüfungen |
 
 ---
@@ -494,19 +494,17 @@ Ein vollständig unbeaufsichtigter Start vor der Windows-Anmeldung wird gegenwä
 
 Aktualisierungen sollten ausschließlich aus vertrauenswürdigen Projektquellen bezogen werden.
 
-Empfohlener Ablauf:
+Die aktuelle Version enthält keinen integrierten Installer oder automatischen Updater. `--download-release TAG SHA256` lädt ausschließlich ein veröffentlichtes Quellcode-ZIP herunter und prüft dessen SHA-256; es installiert oder startet nichts. Dafür werden GitHub CLI (`gh`) und eine unabhängig bezogene, vertrauenswürdige Prüfsumme benötigt.
+
+Für ein manuelles Update:
 
 1. Laufende Backup-Vorgänge abschließen.
 2. BackupPilot AI vollständig beenden.
 3. Vorhandene Konfigurationen und wichtige Daten sichern.
-4. Das geprüfte Aktualisierungspaket beziehen.
-5. Das Paket außerhalb des bestehenden Repository-Ordners entpacken.
-6. Die enthaltene Installationsroutine ausführen.
-7. Die Systemprüfung und den Selbsttest wiederholen.
+4. Ein geprüftes Quellcode-ZIP beziehen und außerhalb des bestehenden Repository-Ordners entpacken.
+5. Im neuen Ordner `start.bat` ausführen und Systemprüfung sowie Selbsttest wiederholen.
 
-Die Update-Mechanismen können bekannte Dateien sichern und bei abgefangenen Installationsfehlern zurückrollen.
-
-Es besteht keine Garantie für eine automatische Wiederherstellung bei Stromausfällen, Hardwaredefekten oder sämtlichen denkbaren Fehlerzuständen.
+Es gibt keinen automatischen Dateiaustausch und keinen Updater-Rollback. Profile und Verlauf verbleiben außerhalb des Projektordners; lokale Änderungen am Quellcode müssen separat erhalten und geprüft werden.
 
 ---
 
@@ -561,7 +559,7 @@ Der dargestellte Dateibaum ist eine vereinfachte Übersicht der zentralen Einsti
 
 ## 17. Entwicklungsstatus und Roadmap
 
-### Aktueller Stand: Version 0.2.3
+### Aktueller Stand: Version 0.2.4
 
 BackupPilot AI befindet sich im Stadium eines experimentellen Release Candidates. `0.2.3` ist die lokale Versionsangabe, kein GitHub-Release-Tag. Das Repository stellt den Quellcode bereit; am 10.12.2026 waren keine GitHub-Releases oder Git-Tags vorhanden.
 
@@ -600,6 +598,17 @@ Insbesondere verfügt die aktuelle Version trotz des Projektnamens noch über ke
 - Die Anwendung ersetzt keine unternehmensweite Disaster-Recovery-Strategie.
 
 ---
+
+### Wenn Restic das Repository nicht sperren kann
+
+Restic ab 0.17.0 meldet diesen Fall mit Exitcode 11. Der Hinweis unterscheidet nicht,
+ob gerade ein anderer Vorgang läuft oder nach einem Abbruch eine Sperre verblieben
+ist. Warte, bis alle Restic-Vorgänge für das betroffene Repository beendet sind.
+Prüfe nach einem Abbruch zunächst die Integrität. Bleibt die Sperre bestehen, nutze
+die [offizielle Restic-Fehlerhilfe](https://restic.readthedocs.io/en/stable/077_troubleshooting.html)
+oder hole Unterstützung. BackupPilot entfernt keine Sperren und umgeht keine
+Sperrprüfung. Lösche keine Sperrdateien von Hand und erzwinge keine Freigabe,
+wenn eine Nutzung durch andere Prozesse nicht ausgeschlossen ist.
 
 ## 19. Mitwirken
 

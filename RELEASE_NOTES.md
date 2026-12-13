@@ -1,30 +1,14 @@
-# BackupPilot AI v0.2.3
+# BackupPilot AI v0.2.4
 
-## Status
-Experimenteller Open-Source Release Candidate.
+Experimentelle, kostenlose Vorabversion für Windows. Eigener Quellcode: MIT.
 
-## Funktionen
-- Lokale verschluesselte Backups mit Restic
-- Wiederherstellung und Integritaetspruefung
-- Lokales Browser-Dashboard
-- Backup-Profile und SQLite-Verlauf
-- Windows-Bootstrap ohne Docker
-- SHA256-Pruefung von Release-Archiven
+- Verschlüsselte lokale Backups, Integritätsprüfung und Wiederherstellung mit separat installiertem Restic.
+- Browser-Dashboard nur über Loopback. Der Starter verwendet einen freien lokalen Port und bietet einen reinen Komponentencheck mit --check-only.
+- Backup-Profile ohne gespeichertes Repository-Passwort, lokaler SQLite-Verlauf und Zeitplan bei laufender Anwendung.
+- Windows-Starter, die Paketdateien und ihre SHA-256-Prüfsumme sind separat verfügbar. Python 3.10+ und Restic sind nicht enthalten.
+- Kein Docker, kein integriertes LLM, keine automatische Retention. Keine historischen Logo-Dateien im Paket.
+- Restic-Sperrfehler (Exitcode 11) erhalten eine separate, nicht destruktive Handlungsanleitung. Kein Entsperren oder Umgehen der Sperre.
 
-## Lokale Qualitaetssicherung
-- 43 automatisierte Tests bestanden
-- Realer Backup- und Restore-Test bestanden
-- SHA256-Datenvergleich bestanden
-- Interne Sicherheitspruefung bestanden
-- Gitleaks-Historienpruefung bestanden
-- Gitleaks-Kandidatenpruefung bestanden
+## Abnahme dieser Vorabversion
 
-## Einschraenkungen
-- Experimentelle Vorabversion
-- Keine Ollama-Anbindung
-- Keine automatische Retention
-- Cloud-CI-Abnahme ausstehend
-- Manuelle Freigabe erforderlich
-
-## Lizenz
-Siehe LICENSE und backuppilot-app/LICENSE_SCOPE.md.
+Lokaler Windows-Prüfumfang: Regressionstests, Auswertung von Restic-Sperrfehlern, echtes Restic-Backup mit Integritätsprüfung, Restore und SHA-256-Vergleich. Ausschließlich synthetische Testdateien. Keine Cloud-CI-Abnahme oder Produktionsfreigabe. Vor produktivem Einsatz eigene Restore-Tests durchführen.
